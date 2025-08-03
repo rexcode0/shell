@@ -6,7 +6,8 @@
 #include <sys/types.h>
 #include <unistd.h>
 #include <sys/wait.h>
-
+#include "commands/builtins/builtins.h"
+#include "commands/builtins/builtins_defs.c"
 
 #define LSH_BUFFER_SIZE 1024
 #define LSH_TOK_BUFSIZE 64
@@ -94,8 +95,20 @@ char ** lsh_split_line(char *line)
  return tokens;
 }
 
-int lsh_execute(char ** h)
+int lsh_execute(char ** args)
 {
+  int i ;
+  if(args[0]==NULL)
+  {
+    return 1;
+  }
+  for(i=0;i<lsh_num_builtin_variables(); i++)
+  {
+    if(strcmp(args[0],builtin_str[i])==0)
+    {
+      return (builtin_func[i])(args); 
+    }
+  }
  return 0;
 }
 
