@@ -6,6 +6,8 @@
 #include <sys/types.h>
 #include <unistd.h>
 #include <sys/wait.h>
+
+
 #define LSH_BUFFER_SIZE 1024
 #define LSH_TOK_BUFSIZE 64
 #define LSH_TOK_DELIM " \t\r\n\a"
@@ -96,11 +98,12 @@ int lsh_execute(char ** h)
 {
  return 0;
 }
+
+
 int lsh_launch(char **args)
 {
    pid_t pid ,wpid;
    int status;
-
    pid =fork();
    if(pid==0)
    {
@@ -119,3 +122,4 @@ int lsh_launch(char **args)
    }
   return 1;
 }
+
