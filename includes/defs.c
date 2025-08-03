@@ -1,4 +1,4 @@
-
+ 
 #include "functions.h"
 #include <stdio.h> 
 #include <stdlib.h>
@@ -7,7 +7,6 @@
 #include <unistd.h>
 #include <sys/wait.h>
 #include "commands/builtins/builtins.h"
-#include "commands/builtins/builtins_defs.c"
 
 #define LSH_BUFFER_SIZE 1024
 #define LSH_TOK_BUFSIZE 64
@@ -17,8 +16,8 @@ void lsh_loop(void)
   char *line;
   char **args;
   int status;
-  printf ("$ ");
 do{
+  printf ("\n$ ");
   line =lsh_read_line();
   args = lsh_split_line(line);
   status = lsh_execute(args);
@@ -85,7 +84,7 @@ char ** lsh_split_line(char *line)
      buffsize += LSH_TOK_BUFSIZE;
      tokens = realloc(tokens,buffsize*sizeof(char*));
      if(!tokens){
-       fprintf(stderr,"lsh:unable to reallocate memory for tokens");
+      fprintf(stderr,"lsh:unable to reallocate memory for tokens");
        exit(EXIT_FAILURE);
      }
    }
@@ -102,11 +101,14 @@ int lsh_execute(char ** args)
   {
     return 1;
   }
-  for(i=0;i<lsh_num_builtin_variables(); i++)
+  for(i=0;i<lsh_num_builtin(); i++)
   {
     if(strcmp(args[0],builtin_str[i])==0)
     {
       return (builtin_func[i])(args); 
+    }else{
+      fprintf(stderr,"lsh: given command not found ");
+      return 1;
     }
   }
  return 0;
