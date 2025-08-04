@@ -7,13 +7,15 @@
 char *builtin_str[] ={
   "cd",
   "help",
-  "exit"
+  "exit",
+  "clear"
 };
 
 int (*builtin_func[])(char **) = {
   &lsh_cd,
   &lsh_help,
-  &lsh_exit 
+  &lsh_exit,
+  &lsh_clear 
 };
 
 int lsh_num_builtin(){
@@ -50,6 +52,11 @@ int lsh_help(char **args)
   return 1;
 }
 
+int lsh_clear(char **args)
+{
+  printf("\e[H\e[2J");
+  return 1;
+}
 int lsh_exit(char **args)
 {
   return 0;
